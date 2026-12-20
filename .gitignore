@@ -1,0 +1,12 @@
+# Everything personal stays on your machine.
+config/settings.json
+config/profile.md
+Core/*
+!Core/Evidence_Bank.template.md
+Applications/*
+!Applications/_Auto_Apply_Log.template.md
+.claude/skills/auto-apply/logs/
+.claude/skills/auto-apply/.run.lock
+.claude/settings.local.json
+__pycache__/
+.DS_Store

@@ -1,0 +1,55 @@
+{
+  "_readme": "Copied to config/settings.json by /setup and filled in from the interview. settings.json is gitignored, so your details never get committed. Edit by asking Claude ('change my target roles to ...') or by hand.",
+
+  "name": "",
+  "summary_email": "",
+  "workspace_path": "",
+  "claude_bin": "",
+
+  "scout_sheet_id": "",
+  "scout_tab": "Jobs",
+  "posts_tab": "Posts",
+
+  "linkedin": {
+    "geo_id": "",
+    "geo_label": "",
+    "keywords": ["chief of staff", "founders office", "program manager"],
+    "title_allow_regex": "founder'?s?['’]?s? office|chief of staff|program(me)? manag|strateg|business operations",
+    "title_exclude": [
+      ["internship", "\\bintern(ship)?\\b|trainee|apprentice|fresher|stipend"],
+      ["executive assistant", "executive assistant|personal assistant|secretary"]
+    ],
+    "big_org_regex": "",
+    "location_regex": "remote|^india$",
+    "post_phrases": ["chief of staff", "founder's office"],
+    "post_cities": "(city1 OR city2)"
+  },
+
+  "filters": {
+    "locations_ok": ["Remote"],
+    "remote_ok": true,
+    "min_budget_lpa": 0,
+    "max_years_required": 10,
+    "skip_mba_required": false,
+    "excluded_companies": [],
+    "excluded_functions": [],
+    "too_senior_titles": ["VP", "Vice President", "Director", "Head of", "COO"]
+  },
+
+  "features": {
+    "auto_submit": false,
+    "email_drafts": true,
+    "posts_search": false,
+    "connect_requests": false,
+    "connect_daily_cap": 10,
+    "summary_email": true
+  },
+
+  "schedule": {
+    "enabled": false,
+    "scout_hours": [9, 11, 13, 15, 17, 19, 21],
+    "apply_hours": [13, 20],
+    "batch_size": 3,
+    "max_apply_batches_per_run": 2
+  }
+}

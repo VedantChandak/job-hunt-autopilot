@@ -1,0 +1,157 @@
+{
+ "type": "object",
+ "properties": {
+  "new_listings": {
+   "type": "integer",
+   "description": "listings found after the high-water mark, all sources"
+  },
+  "passed_filters": {
+   "type": "integer",
+   "description": "passed every filter (location, internship, MBA, experience, budget, weak fit, duplicate)"
+  },
+  "applied": {
+   "type": "integer"
+  },
+  "drafted": {
+   "type": "integer",
+   "description": "Gmail drafts created"
+  },
+  "needs_you": {
+   "type": "integer",
+   "description": "blocked: login, CAPTCHA, missing info. Tabs left open."
+  },
+  "already_applied": {
+   "type": "integer"
+  },
+  "closed": {
+   "type": "integer"
+  },
+  "skipped_by_reason": {
+   "type": "object",
+   "properties": {
+    "location": {
+     "type": "integer"
+    },
+    "internship": {
+     "type": "integer"
+    },
+    "mba": {
+     "type": "integer"
+    },
+    "budget": {
+     "type": "integer"
+    },
+    "duplicate": {
+     "type": "integer"
+    },
+    "other": {
+     "type": "integer"
+    },
+    "weak_fit": {
+     "type": "integer"
+    }
+   }
+  },
+  "notes": {
+   "type": "string",
+   "description": "one line: anything unusual"
+  },
+  "listings": {
+   "type": "array",
+   "description": "one entry per listing that was applied, drafted, needs-you, already-applied or closed this run, plus each weak-fit skip (result 'skipped', reason in note). Other plain skips are only counted.",
+   "items": {
+    "type": "object",
+    "properties": {
+     "company": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "source": {
+      "type": "string"
+     },
+     "posted": {
+      "type": "string",
+      "description": "as the source gives it, e.g. '9 Oct, ~11:00'"
+     },
+     "result": {
+      "type": "string",
+      "enum": [
+       "applied",
+       "ready-to-submit",
+       "drafted",
+       "messaged",
+       "connect-sent",
+       "needs-you",
+       "already-applied",
+       "closed",
+       "test-filled",
+       "skipped"
+      ]
+     },
+     "how": {
+      "type": "string",
+      "description": "Easy Apply, company site, Google Form, Gmail draft to <address> ..., LinkedIn connect (note / no note), LinkedIn message after accept"
+     },
+     "link": {
+      "type": "string"
+     },
+     "note": {
+      "type": "string",
+      "description": "for needs-you: the exact question or action for the user. For skipped: the weak-fit reason. For applied: anything to know, e.g. 'Borderline: ...'"
+     }
+    },
+    "required": [
+     "company",
+     "role",
+     "source",
+     "posted",
+     "result",
+     "how",
+     "link",
+     "note"
+    ]
+   }
+  },
+  "remaining": {
+   "type": "integer",
+   "description": "listings in the processed source still waiting for a later run; 0 when everything new was handled"
+  },
+  "connect_sent": {
+   "type": "integer",
+   "description": "LinkedIn connection requests sent (or queued) to posters of DM-only listings"
+  },
+  "messaged": {
+   "type": "integer",
+   "description": "LinkedIn messages sent to posters who accepted"
+  },
+  "location_ok": {
+   "type": "integer",
+   "description": "of those, how many are in a target location, remote or multi-location including one"
+  },
+  "summary_for_you": {
+   "type": "string",
+   "description": "markdown: what was applied, drafted, skipped and why, and every needs-you item with the exact question or action for the user"
+  },
+  "ready_to_submit": {
+   "type": "integer",
+   "description": "forms filled and left open for the user to submit (auto_submit off)"
+  }
+ },
+ "required": [
+  "new_listings",
+  "location_ok",
+  "passed_filters",
+  "applied",
+  "drafted",
+  "needs_you",
+  "already_applied",
+  "closed",
+  "skipped_by_reason",
+  "notes",
+  "summary_for_you",
+  "listings",
+  "remaining"
+ ]
+}

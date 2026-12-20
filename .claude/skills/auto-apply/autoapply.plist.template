@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- /setup fills in __WS__ and __HOME__, writes this to ~/Library/LaunchAgents/com.jobhunt.autoapply.plist and loads it.
+     It fires every hour at :00. run.sh itself decides from config/settings.json whether that hour scouts, applies or does nothing.
+     Stop:   launchctl bootout gui/$(id -u)/com.jobhunt.autoapply
+     Start:  launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.jobhunt.autoapply.plist
+     The workspace must NOT be inside ~/Desktop, ~/Documents or ~/Downloads: macOS blocks launchd jobs from reading those. -->
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.jobhunt.autoapply</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/zsh</string>
+    <string>__WS__/.claude/skills/auto-apply/run.sh</string>
+  </array>
+  <key>StartCalendarInterval</key>
+  <dict><key>Minute</key><integer>0</integer></dict>
+  <key>RunAtLoad</key>
+  <false/>
+  <key>StandardOutPath</key>
+  <string>__HOME__/Library/Logs/jobhunt-autoapply.out</string>
+  <key>StandardErrorPath</key>
+  <string>__HOME__/Library/Logs/jobhunt-autoapply.err</string>
+</dict>
+</plist>

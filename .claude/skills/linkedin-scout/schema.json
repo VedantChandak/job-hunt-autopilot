@@ -1,0 +1,14 @@
+{
+ "type": "object",
+ "properties": {
+  "rows_added": {"type": "integer", "description": "rows appended to the scout sheet this run"},
+  "added": {"type": "array", "items": {"type": "string"}, "description": "'company – role' for each row added"},
+  "big_dropped": {"type": "integer"},
+  "rejects": {"type": "object", "description": "reject counts by reason, summed across searches"},
+  "blocked": {"type": "string", "description": "Leave this empty (a zero-length string, no quote characters) unless the run was actually stopped. Only then: the login wall, CAPTCHA, rate limit or sheet error that stopped it. Never write none, n/a or a pair of quotes."},
+  "notes": {"type": "string", "description": "one line: anything unusual"},
+  "posts_added": {"type": "integer", "description": "rows appended to the Posts tab; -1 if not checked or the search failed"},
+  "connect_due": {"type": "integer", "description": "Waiting-on-connection rows due for follow-up; -1 if not checked or the check failed"}
+ },
+ "required": ["rows_added", "added", "big_dropped", "rejects", "blocked", "notes", "posts_added", "connect_due"]
+}
