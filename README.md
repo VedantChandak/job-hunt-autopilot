@@ -28,7 +28,7 @@ Setup checks all of this and walks you through anything missing.
 ## Get started
 
 ```bash
-git clone <this repo's URL> ~/job-hunt-autopilot
+git clone https://github.com/VedantChandak/job-hunt-autopilot.git ~/job-hunt-autopilot
 cd ~/job-hunt-autopilot
 claude
 ```
